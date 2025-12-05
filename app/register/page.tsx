@@ -1,62 +1,158 @@
-// app/register/page.tsx
-import Image from 'next/image';
-import { User, Mail, Lock, IdCard, School } from 'lucide-react';
-import RegisterForm from '../../src/components/RegisterForm';
+//app/register/page.tsx
 
-export const metadata = {
-  title: "Daftar Siswa - BLing",
-};
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
 
 export default function RegisterPage() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState("siswa");
+  const [password, setPassword] = useState("");
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    setSuccess("");
+
+    try {
+      const res = await fetch("/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password, role }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.message || "Gagal mendaftar");
+
+      setSuccess("Akun berhasil dibuat!");
+      setName("");
+      setEmail("");
+      setPassword("");
+      setRole("siswa");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center p-4 overflow-hidden relative">
-      {/* ANIMATED BACKGROUND ORBS */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 -left-4 w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply blur-3xl opacity-30 animate-pulse"></div>
-        <div className="absolute top-0 -right-4 w-72 h-72 bg-purple-400 rounded-full mix-blend-multiply blur-3xl opacity-30 animate-pulse [animation-delay:2s]"></div>
-        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-400 rounded-full mix-blend-multiply blur-3xl opacity-30 animate-pulse [animation-delay:4s]"></div>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center px-4">
+      <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
 
-      {/* GRID PATTERN */}
-      <div className="absolute inset-0 bg-grid-blue-100/10 bg-[size:50px_50px] pointer-events-none"></div>
-
-      {/* REGISTER CARD */}
-      <div className="relative w-full max-w-md">
-        <div className="bg-white/90 backdrop-blur-2xl rounded-3xl shadow-2xl p-10 border border-white/20 overflow-hidden">
-          {/* GLASS EFFECT BORDER */}
-          <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-white/5 rounded-3xl -z-10"></div>
-
-          {/* LOGO + TITLE */}
-          <div className="text-center mb-10">
-            <div className="flex justify-center mb-5">
-              <div className="relative group">
-                <Image
-                  src="/logoTB.png"
-                  alt="Logo SMK Taruna Bhakti"
-                  width={90}
-                  height={90}
-                  className="rounded-full shadow-xl ring-8 ring-blue-100/50 transition-all duration-500 group-hover:ring-blue-200/70 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-400/20 to-purple-400/20 blur-xl -z-10 animate-pulse"></div>
-              </div>
+        {/* HEADER */}
+        <div className="bg-blue-600 py-6 px-8 text-white">
+          <div className="flex items-center gap-4">
+            <Image
+              src="/LogoTB.png"
+              alt="Logo"
+              width={55}
+              height={55}
+              className="rounded-full"
+            />
+            <div>
+              <h1 className="text-xl font-bold">DAFTAR AKUN</h1>
+              <p className="text-sm opacity-90">Buat akun baru BK Starbhak</p>
             </div>
-            <h1 className="text-4xl font-bold font-serif bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              BLing
-            </h1>
-            <p className="text-blue-600 text-sm mt-2 font-medium">Bimbingan Konseling Digital</p>
-          </div>
-
-
-          {/* FORM */}
-          <RegisterForm />
-
-          {/* FOOTER */}
-          <div className="mt-3 text-center space-y-3">
-            <p className="text-xs text-blue-500/80 font-medium">
-              © SMK Taruna Bhakti
-            </p>
           </div>
         </div>
+
+        {/* FORM */}
+        <form onSubmit={handleSubmit} className="p-8 space-y-6">
+
+          {error && (
+            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+              {error}
+            </div>
+          )}
+
+          {success && (
+            <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+              {success}
+            </div>
+          )}
+
+          <div>
+            <label className="block text-gray-700 font-semibold mb-2">
+              Nama Lengkap
+            </label>
+            <input
+              type="text"
+              placeholder="Nama lengkap anda"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+              className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label className="block text-gray-700 font-semibold mb-2">
+              Email
+            </label>
+            <input
+              type="email"
+              placeholder="email@sekolah.test"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <div>
+            <label className="block text-gray-700 font-semibold mb-2">
+              Role
+            </label>
+            <select
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="admin">Admin</option>
+              <option value="guru">Guru</option>
+              <option value="siswa">Siswa</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-gray-700 font-semibold mb-2">
+              Password
+            </label>
+            <input
+              type="password"
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-lg disabled:bg-gray-400"
+          >
+            {loading ? "Memproses..." : "DAFTAR SEKARANG"}
+          </button>
+
+          <p className="text-center text-sm text-gray-600">
+            Sudah punya akun?{" "}
+            <a href="/login" className="font-semibold text-blue-600 hover:underline">
+              Login disini
+            </a>
+          </p>
+
+        </form>
       </div>
     </div>
   );

@@ -39,7 +39,7 @@ export async function POST(req) {
 
     // INSERT USER (FIX: password_hash → password)
     const result = await query(
-      "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, 'siswa')",
+      "INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, 'siswa')",
       [name, email, hash]
     );
     console.log("INSERT USER RESULT:", result);

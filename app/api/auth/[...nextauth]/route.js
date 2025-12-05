@@ -24,12 +24,12 @@ export const authOptions = {
 
           const user = users[0];
 
-          if (!user.password) {
-            console.log("Password field kosong untuk:", user.email);
+          if (!user.password_hash) {
+            console.log("Password hash field kosong untuk:", user.email);
             return null;
           }
 
-          const valid = await bcrypt.compare(credentials.password, user.password);
+          const valid = await bcrypt.compare(credentials.password, user.password_hash);
           if (!valid) {
             console.log("Password salah untuk:", user.email);
             return null;

@@ -1,3 +1,5 @@
+//app/login/page.tsx
+
 'use client';
 import { signIn } from 'next-auth/react';
 import { useState } from 'react';
@@ -54,129 +56,79 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center p-4 overflow-hidden relative">
-      {/* ANIMATED BACKGROUND ORBS */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 -left-4 w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
-        <div className="absolute top-0 -right-4 w-72 h-72 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse animation-delay-2000"></div>
-        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse animation-delay-4000"></div>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center px-4">
+      <div className="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
 
-      {/* GRID PATTERN */}
-      <div className="absolute inset-0 bg-grid-blue-100/10 bg-[size:50px_50px] pointer-events-none"></div>
-
-      {/* LOGIN CARD */}
-      <div className="relative w-full max-w-md">
-        <div className="bg-white/90 backdrop-blur-2xl rounded-3xl shadow-2xl p-10 border border-white/20 overflow-hidden">
-          {/* GLASS EFFECT BORDER */}
-          <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-white/5 rounded-3xl -z-10"></div>
-
-          {/* LOGO + TITLE */}
-          <div className="text-center mb-10">
-            <div className="flex justify-center mb-5">
-              <div className="relative group">
-                <Image
-                  src="/logoTB.png"
-                  alt="Logo SMK Taruna Bhakti"
-                  width={90}
-                  height={90}
-                  className="rounded-full shadow-xl ring-8 ring-blue-100/50 transition-all duration-500 group-hover:ring-blue-200/70 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-400/20 to-purple-400/20 blur-xl -z-10 animate-pulse"></div>
-              </div>
+        {/* HEADER */}
+        <div className="bg-blue-600 py-6 px-8 text-white">
+          <div className="flex items-center gap-4">
+            <Image
+              src="/LogoTB.png"
+              alt="Logo"
+              width={55}
+              height={55}
+              className="rounded-full"
+            />
+            <div>
+              <h1 className="text-xl font-bold">HALAMAN LOGIN</h1>
+              <p className="text-sm opacity-90">Masuk ke akun BK Starbhak</p>
             </div>
-            <h1 className="text-4xl font-bold font-serif bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              BLing
-            </h1>
-            <p className="text-blue-600 text-sm mt-2 font-medium">Bimbingan Konseling Digital</p>
           </div>
+        </div>
 
-          {/* ERROR ALERT */}
+        {/* FORM */}
+        <form onSubmit={handleSubmit} className="p-8 space-y-6">
+
           {error && (
-            <div className="bg-gradient-to-r from-red-50 to-pink-50 border border-red-200 text-red-700 px-5 py-3.5 rounded-2xl mb-6 text-sm text-center font-medium shadow-sm animate-pulse">
+            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
               {error}
             </div>
           )}
 
-          {/* FORM */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* EMAIL INPUT */}
-            <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-blue-500 group-focus-within:text-blue-600 transition-colors">
-                <Mail className="w-5 h-5" />
-              </div>
-              <input
-                type="email"
-                placeholder="Email Anda"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-14 pr-5 py-4 bg-gradient-to-r from-blue-50/70 to-indigo-50/70 border border-blue-200/50 rounded-2xl focus:ring-4 focus:ring-blue-200 focus:border-blue-400 transition-all duration-300 placeholder:text-blue-400/70 font-medium text-gray-800 shadow-inner"
-                required
-                disabled={loading}
-              />
-            </div>
-
-            {/* PASSWORD INPUT */}
-            <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-blue-500 group-focus-within:text-blue-600 transition-colors">
-                <Lock className="w-5 h-5" />
-              </div>
-              <input
-                type="password"
-                placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-14 pr-5 py-4 bg-gradient-to-r from-blue-50/70 to-indigo-50/70 border border-blue-200/50 rounded-2xl focus:ring-4 focus:ring-blue-200 focus:border-blue-400 transition-all duration-300 placeholder:text-blue-400/70 font-medium text-gray-800 shadow-inner"
-                required
-                disabled={loading}
-              />
-            </div>
-
-            {/* SUBMIT BUTTON */}
-            <button
-              type="submit"
-              disabled={loading}
-              className={`w-full py-4 rounded-2xl font-bold text-white text-lg transition-all duration-500 flex items-center justify-center relative overflow-hidden ${
-                loading
-                  ? 'bg-gradient-to-r from-blue-400 to-indigo-400 cursor-not-allowed'
-                  : 'bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700 shadow-xl hover:shadow-2xl transform hover:scale-[1.02] active:scale-100'
-              }`}
-            >
-              <span className="relative z-10">
-                {loading ? 'Memproses...' : 'Masuk'}
-              </span>
-              {loading && (
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-6 h-6 border-3 border-white/30 border-t-white rounded-full animate-spin"></div>
-                </div>
-              )}
-            </button>
-          </form>
-
-          {/* FOOTER */}
-          <div className="mt-10 text-center space-y-3">
-            <p className="text-sm text-blue-600">
-              Belum punya akun?{' '}
-              <a href="/register" className="font-bold hover:text-indigo-700 transition-colors">
-                Daftar disini
-              </a>
-            </p>
-            <p className="text-xs text-blue-500/80 font-medium">
-              © SMK Taruna Bhakti
-            </p>
+          <div>
+            <label className="block text-gray-700 font-semibold mb-2">
+              Email
+            </label>
+            <input
+              type="email"
+              placeholder="email@sekolah.test"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+              required
+            />
           </div>
-        </div>
-      </div>
 
-      <style jsx>{`
-        @keyframes pulse {
-          0%, 100% { opacity: 0.3; transform: scale(1); }
-          50% { opacity: 0.5; transform: scale(1.05); }
-        }
-        .animate-pulse { animation: pulse 3s ease-in-out infinite; }
-        .animation-delay-2000 { animation-delay: 2s; }
-        .animation-delay-4000 { animation-delay: 4s; }
-      `}</style>
+          <div>
+            <label className="block text-gray-700 font-semibold mb-2">
+              Password
+            </label>
+            <input
+              type="password"
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500"
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-lg"
+          >
+            MASUK SEKARANG
+          </button>
+
+          <p className="text-center text-sm text-gray-600">
+            Belum punya akun?{" "}
+            <a href="/register" className="font-semibold text-blue-600 hover:underline">
+              Daftar disini
+            </a>
+          </p>
+
+        </form>
+      </div>
     </div>
   );
 }
